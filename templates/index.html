@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bầu Trời — Dự báo thời tiết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="body">
+
+<div class="sky" id="sky">
+  <div class="sky__sun" id="skySun"></div>
+  <div class="sky__clouds" id="skyClouds"></div>
+  <div class="sky__rain" id="skyRain"></div>
+</div>
+
+<main class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark">☀</span>
+      <span class="brand__name">Bầu Trời</span>
+    </div>
+    <div class="searchbox">
+      <input type="text" id="searchInput" placeholder="Tìm thành phố… (VD: Đà Nẵng)" autocomplete="off">
+      <div class="searchbox__results" id="searchResults"></div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <p class="hero__eyebrow" id="heroPlace">Đang tải…</p>
+    <div class="hero__main">
+      <div class="hero__icon" id="heroIcon"></div>
+      <div class="hero__temp" id="heroTemp">--°</div>
+    </div>
+    <p class="hero__desc" id="heroDesc">—</p>
+    <div class="hero__stats">
+      <div class="stat"><span class="stat__label">Cảm giác</span><span class="stat__value" id="statFeels">--°</span></div>
+      <div class="stat"><span class="stat__label">Độ ẩm</span><span class="stat__value" id="statHumidity">--%</span></div>
+      <div class="stat"><span class="stat__label">Gió</span><span class="stat__value" id="statWind">-- km/h</span></div>
+      <div class="stat"><span class="stat__label">Áp suất</span><span class="stat__value" id="statPressure">-- hPa</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__title">24 giờ tới</h2>
+    <div class="hourly" id="hourlyStrip"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__title">7 ngày tới</h2>
+    <div class="daily" id="dailyList"></div>
+  </section>
+
+  <footer class="foot">
+    Dữ liệu thời tiết cung cấp bởi <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo API</a> — miễn phí, không cần API key.
+  </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
