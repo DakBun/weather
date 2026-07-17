@@ -1,65 +1,77 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bầu Trời — Dự báo thời tiết</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bầu Trời — Dự báo thời tiết</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body id="body">
 
-<div class="sky" id="sky">
-  <div class="sky__sun" id="skySun"></div>
-  <div class="sky__clouds" id="skyClouds"></div>
-  <div class="sky__rain" id="skyRain"></div>
-</div>
+  <!-- Skeleton loader -->
+  <div id="skeleton" class="skeleton" aria-hidden="true">
+    <div class="skeleton__line skeleton__line--brand" style="width:220px"></div>
+    <div class="skeleton__line" style="width:260px;margin:22px auto 0"></div>
+    <div class="skeleton__row" style="margin-top:18px"></div>
+    <div class="skeleton__cards"></div>
+    <div class="skeleton__cards"></div>
+    <div class="skeleton__cards"></div>
+    <div class="skeleton__cards"></div>
+    <div class="skeleton__cards"></div>
+  </div>
 
-<main class="wrap">
+  <div class="sky" id="sky" aria-hidden="true">
+    <div class="sky__sun" id="skySun"></div>
+    <div class="sky__clouds" id="skyClouds"></div>
+    <div class="sky__rain" id="skyRain"></div>
+  </div>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand__mark">☀</span>
-      <span class="brand__name">Bầu Trời</span>
-    </div>
-    <div class="searchbox">
-      <input type="text" id="searchInput" placeholder="Tìm thành phố… (VD: Đà Nẵng)" autocomplete="off">
-      <div class="searchbox__results" id="searchResults"></div>
-    </div>
-  </header>
+  <main class="app" id="app" hidden>
 
-  <section class="hero" id="hero">
-    <p class="hero__eyebrow" id="heroPlace">Đang tải…</p>
-    <div class="hero__main">
-      <div class="hero__icon" id="heroIcon"></div>
-      <div class="hero__temp" id="heroTemp">--°</div>
-    </div>
-    <p class="hero__desc" id="heroDesc">—</p>
-    <div class="hero__stats">
-      <div class="stat"><span class="stat__label">Cảm giác</span><span class="stat__value" id="statFeels">--°</span></div>
-      <div class="stat"><span class="stat__label">Độ ẩm</span><span class="stat__value" id="statHumidity">--%</span></div>
-      <div class="stat"><span class="stat__label">Gió</span><span class="stat__value" id="statWind">-- km/h</span></div>
-      <div class="stat"><span class="stat__label">Áp suất</span><span class="stat__value" id="statPressure">-- hPa</span></div>
-    </div>
-  </section>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">☀</span>
+        <span class="brand__name">Bầu Trời</span>
+      </div>
+      <div class="searchbox">
+        <input type="text" id="searchInput" placeholder="Tìm thành phố… (VD: Đà Nẵng)" autocomplete="off" aria-label="Tìm kiếm thành phố">
+        <div class="searchbox__results" id="searchResults" role="listbox" aria-label="Gợi ý địa điểm"></div>
+      </div>
+    </header>
 
-  <section class="panel">
-    <h2 class="panel__title">24 giờ tới</h2>
-    <div class="hourly" id="hourlyStrip"></div>
-  </section>
+    <section class="hero" id="hero">
+      <p class="hero__eyebrow" id="heroPlace">Đã chọn vị trí</p>
+      <div class="hero__main">
+        <div class="hero__icon" id="heroIcon" aria-hidden="true"></div>
+        <div class="hero__temp" id="heroTemp">--°</div>
+      </div>
+      <p class="hero__desc" id="heroDesc">Đang chuẩn bị dữ liệu…</p>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__label">Cảm giác</span><span class="stat__value" id="statFeels">--°</span></div>
+        <div class="stat"><span class="stat__label">Độ ẩm</span><span class="stat__value" id="statHumidity">--%</span></div>
+        <div class="stat"><span class="stat__label">Gió</span><span class="stat__value" id="statWind">-- km/h</span></div>
+        <div class="stat"><span class="stat__label">Áp suất</span><span class="stat__value" id="statPressure">-- hPa</span></div>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2 class="panel__title">7 ngày tới</h2>
-    <div class="daily" id="dailyList"></div>
-  </section>
+    <section class="panel" aria-label="Dự báo theo giờ">
+      <h2 class="panel__title">24 giờ tới</h2>
+      <div class="hourly" id="hourlyStrip"></div>
+    </section>
 
-  <footer class="foot">
-    Dữ liệu thời tiết cung cấp bởi <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo API</a> — miễn phí, không cần API key.
-  </footer>
+    <section class="panel" aria-label="Dự báo theo ngày">
+      <h2 class="panel__title">7 ngày tới</h2>
+      <div class="daily" id="dailyList"></div>
+    </section>
 
-</main>
+    <footer class="foot">
+      Dữ liệu thời tiết cung cấp bởi <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo API</a> — miễn phí, không cần API key.
+    </footer>
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+  </main>
+
+  <script src="/static/script.js"></script>
 </body>
 </html>
